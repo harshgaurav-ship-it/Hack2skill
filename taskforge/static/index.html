@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111d33">
+  <title>TaskForge — Coding Task Factory</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="TaskForge home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span class="brand-name">taskforge<span class="brand-dot">.</span></span>
+      </a>
+      <div class="workspace-label">HACKATHON WORKSPACE</div>
+      <button class="workspace-switcher" type="button">
+        <span class="workspace-icon">IF</span>
+        <span class="workspace-copy"><strong>InnoData AI</strong><small>Participant team</small></span>
+        <span class="chevron">⌄</span>
+      </button>
+
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-item active" href="#factory"><span class="nav-icon">◈</span><span>Task factory</span><span class="nav-current"></span></a>
+        <a class="nav-item" href="#runs"><span class="nav-icon">◷</span><span>Run history</span></a>
+        <a class="nav-item" href="#requirements"><span class="nav-icon">◫</span><span>Requirements</span></a>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-note">
+        <div class="note-icon">✳</div>
+        <p>Built for repeatable, judge-ready task packages.</p>
+        <span>TRACK 01 · CODING TASK FACTORY</span>
+      </div>
+      <div class="sidebar-footer"><span class="online-dot"></span> Local workspace <span class="footer-version">v0.1</span></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>InnoData AI</span><span class="crumb-slash">/</span><strong>Task factory</strong></div>
+        <div class="topbar-right"><span class="local-pill"><span class="online-dot"></span> LOCAL ONLY</span><button class="help-button" id="helpButton" type="button" aria-label="Show setup details">?</button></div>
+      </header>
+
+      <section class="page-heading" id="factory">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> TRACK 01 <span class="eyebrow-separator">/</span> CODING TASK FACTORY</div>
+          <h1>Build tasks.<br><em>Prove every one.</em></h1>
+          <p class="heading-subtitle">Turn a clean repository commit into five distinct feature tasks, with repeatable validation built into the run.</p>
+        </div>
+        <div class="heading-meta"><div class="meta-label">STARTER REPOSITORY</div><div class="repo-name"><span class="github-mark">◉</span> pallets / <strong>click</strong></div><div class="repo-tag"><span class="tag-dot"></span> PYTHON · CLI TOOLKIT</div></div>
+      </section>
+
+      <section class="readiness-strip" aria-label="Runtime readiness">
+        <div class="readiness-title"><span class="pulse-ring"></span><div><strong>Run readiness</strong><small id="readinessSummary">Checking local setup…</small></div></div>
+        <div class="readiness-items">
+          <div class="readiness-item" id="modelStatus"><span class="status-icon">·</span><span><small>MODEL API</small><strong>Checking</strong></span></div>
+          <div class="readiness-item" id="gitStatus"><span class="status-icon">·</span><span><small>GIT</small><strong>Checking</strong></span></div>
+          <div class="readiness-item" id="dockerStatus"><span class="status-icon">·</span><span><small>DOCKER</small><strong>Checking</strong></span></div>
+          <div class="readiness-item" id="harborStatus"><span class="status-icon">·</span><span><small>HARBOR 0.25</small><strong>Checking</strong></span></div>
+        </div>
+        <button class="text-button" id="setupLink" type="button">Setup details <span>↗</span></button>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel run-panel">
+          <div class="panel-topline"><span class="section-index">01</span><span class="panel-kicker">CONFIGURE A GENERATION RUN</span><span class="panel-step">1 of 2</span></div>
+          <div class="panel-title-row"><div><h2>Choose your starting point</h2><p>Every run starts from a clean, pinned commit.</p></div><span class="verified-chip"><span>✓</span> APPROVED REPO</span></div>
+          <label class="field-label" for="repositoryField">STARTER REPOSITORY</label>
+          <div class="repo-field"><span class="repo-field-icon">⌘</span><input id="repositoryField" value="pallets/click" readonly aria-label="Starter repository"><span class="locked-chip">LOCKED</span></div>
+          <label class="field-label commit-label" for="commitField">BASE COMMIT <span>FULL 40-CHARACTER SHA</span></label>
+          <div class="commit-field"><span class="commit-icon">↳</span><input id="commitField" spellcheck="false" autocomplete="off" readonly value="cf19179e8e2fd54c601378cec9e0d21bb12b6fb1" aria-label="Base commit hash"><span class="commit-verified">PINNED</span></div>
+          <div class="commit-caption"><span class="commit-check">✓</span><span>Click 8.5.1 stable release <b>·</b> 05 Nov 2026</span><a href="https://github.com/pallets/click/tree/8.5.1" target="_blank" rel="noreferrer">View source ↗</a></div>
+          <div class="run-divider"></div>
+          <div class="run-action-row"><div class="run-action-copy"><span class="run-action-icon">✦</span><span><strong>Generate five task packages</strong><small>Plan · implement · package · validate</small></span></div><button class="primary-button" id="startRun" type="button"><span>Start generation</span><span class="button-arrow">↗</span></button></div>
+          <div class="inline-error" id="inlineError" role="alert" hidden></div>
+        </section>
+
+        <aside class="panel recipe-panel">
+          <div class="recipe-header"><div><div class="panel-kicker">THE FACTORY LOOP</div><h2>One commit in.<br><span>Five tasks out.</span></h2></div><span class="recipe-badge">AUTOMATED</span></div>
+          <div class="loop-list">
+            <div class="loop-item"><span class="loop-number">01</span><span class="loop-marker scan-marker">⌕</span><div><strong>Inspect the codebase</strong><small>Pin · scan · baseline tests</small></div><span class="loop-state">READY</span></div>
+            <div class="loop-connector"></div>
+            <div class="loop-item"><span class="loop-number">02</span><span class="loop-marker generate-marker">✳</span><div><strong>Generate new features</strong><small>Five distinct task plans</small></div><span class="loop-state">AI</span></div>
+            <div class="loop-connector"></div>
+            <div class="loop-item"><span class="loop-number">03</span><span class="loop-marker package-marker">▤</span><div><strong>Build Harbor packages</strong><small>Instructions · tests · patches</small></div><span class="loop-state">5×</span></div>
+            <div class="loop-connector"></div>
+            <div class="loop-item"><span class="loop-number">04</span><span class="loop-marker validate-marker">✓</span><div><strong>Prove each package</strong><small>No-op 0.0 · Oracle 1.0</small></div><span class="loop-state">GATE</span></div>
+          </div>
+          <div class="recipe-foot"><span class="recipe-foot-icon">↳</span><span>Latest upstream is checked for novelty before tasks are packaged.</span></div>
+        </aside>
+      </div>
+
+      <section class="panel progress-panel" id="activeRun" hidden>
+        <div class="progress-heading"><div><div class="panel-kicker">LIVE GENERATION</div><h2 id="runTitle">Preparing run…</h2></div><span class="run-status-badge" id="runStatusBadge">QUEUED</span></div>
+        <div class="progress-track"><span id="progressBar"></span></div>
+        <div class="progress-meta"><span id="runPhase">Queued</span><strong id="progressValue">0%</strong></div>
+        <div class="task-grid" id="taskGrid"></div>
+        <div class="run-bottom-row"><div class="output-path" id="outputPath">Task packages will appear here after generation.</div><a class="download-button" id="downloadButton" href="#" hidden>Download packages <span>↓</span></a></div>
+        <details class="logs-details"><summary>Run log <span id="logCount">0 entries</span></summary><pre id="runLogs"></pre></details>
+      </section>
+
+      <section class="lower-grid">
+        <section class="panel history-panel" id="runs">
+          <div class="lower-panel-heading"><div><div class="panel-kicker">YOUR WORKSPACE</div><h2>Recent runs</h2></div><span class="count-pill" id="runCount">0</span></div>
+          <div class="history-list" id="historyList"><div class="empty-history"><span class="empty-icon">◷</span><div><strong>No runs yet</strong><small>Your generated task sets will show up here.</small></div></div></div>
+        </section>
+        <section class="panel requirements-panel" id="requirements">
+          <div class="lower-panel-heading"><div><div class="panel-kicker">BUILT AROUND THE RUBRIC</div><h2>What the judges can verify</h2></div><span class="criteria-icon">✳</span></div>
+          <div class="criteria-list">
+            <div><span class="criteria-check">✓</span><p><strong>Five distinct features</strong><small>Different behavior and interactions, not rewritten prompts.</small></p></div>
+            <div><span class="criteria-check">✓</span><p><strong>Baseline and Oracle checks</strong><small>No-op stays at 0.0; the reference patch reaches 1.0.</small></p></div>
+            <div><span class="criteria-check">✓</span><p><strong>Reproducible packages</strong><small>Commit, environment, tests, solution, and evidence travel together.</small></p></div>
+          </div>
+          <div class="criteria-footer"><span>HARBOR</span><span class="criteria-footer-line"></span><span>PYTEST</span><span class="criteria-footer-line"></span><span>DOCKER</span></div>
+        </section>
+      </section>
+
+      <footer class="page-footer"><span>TaskForge <b>·</b> InnoData AI Hackathon</span><span>LOCAL RUNS <i class="online-dot"></i></span></footer>
+    </main>
+  </div>
+
+  <dialog id="setupDialog" class="setup-dialog">
+    <div class="dialog-head"><div><div class="panel-kicker">LOCAL SETUP</div><h2>Ready the factory</h2></div><button class="close-dialog" id="closeDialog" type="button" aria-label="Close">×</button></div>
+    <p class="dialog-intro">TaskForge keeps model credentials on this machine. Add the endpoint and model name to the project .env file, plus an API key when your provider requires one. Then restart the app.</p>
+    <div class="setup-checks" id="setupChecks"></div>
+    <div class="env-snippet"><span>LOCAL OLLAMA</span><code>TASKFORGE_MODEL_API_BASE=http://127.0.0.1:11434/v1<br>TASKFORGE_MODEL_API_KEY=<br>TASKFORGE_MODEL_NAME=taskforge-qwen2.5-coder:3b</code></div>
+    <div class="dialog-note"><strong>Validation runtime</strong><span>Install Docker Desktop and Harbor 0.25.x. Until then, generated packages can be saved, but they will be marked as awaiting validation.</span></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
+

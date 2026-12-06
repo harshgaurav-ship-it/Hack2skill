@@ -1,0 +1,51 @@
+diff --git a/src/click/parser.py b/src/click/parser.py
+index 4fcbf7c..8331777 100644
+--- a/src/click/parser.py
++++ b/src/click/parser.py
+@@ -233,12 +233,16 @@ class _OptionParser:
+ 
+     :param ctx: optionally the :class:`~click.Context` where this parser
+                 should go with.
++    :param allow_abbrev: if True, accept unique prefixes of registered long
++                         options.
+ 
+     .. deprecated:: 8.2
+         Will be removed in Click 9.0.
+     """
+ 
+-    def __init__(self, ctx: Context | None = None) -> None:
++    def __init__(
++        self, ctx: Context | None = None, *, allow_abbrev: bool = False
++    ) -> None:
+         #: The :class:`~click.Context` for this parser.  This might be
+         #: `None` for some advanced use cases.
+         self.ctx = ctx
+@@ -261,6 +265,7 @@ class _OptionParser:
+         self._long_opt: dict[str, _Option] = {}
+         self._opt_prefixes = {"-", "--"}
+         self._args: list[_Argument] = []
++        self.allow_abbrev = allow_abbrev
+ 
+     def add_option(
+         self,
+@@ -363,6 +368,20 @@ class _OptionParser:
+     def _match_long_opt(
+         self, opt: str, explicit_value: str | None, state: _ParsingState
+     ) -> None:
++        if opt not in self._long_opt:
++            if self.allow_abbrev and opt.startswith("--"):
++                matches = [candidate for candidate in self._long_opt if candidate.startswith(opt)]
++
++                if len(matches) == 1:
++                    opt = matches[0]
++                elif len(matches) > 1:
++                    raise NoSuchOption(
++                        opt,
++                        message=f"Option {opt!r} is ambiguous.",
++                        possibilities=matches,
++                        ctx=self.ctx,
++                    )
++
+         if opt not in self._long_opt:
+             raise NoSuchOption(opt, possibilities=self._long_opt, ctx=self.ctx)
+ 

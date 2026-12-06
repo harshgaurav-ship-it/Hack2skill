@@ -1,0 +1,17 @@
+diff --git a/src/click/exceptions.py b/src/click/exceptions.py
+--- a/src/click/exceptions.py
++++ b/src/click/exceptions.py
+@@ -63,6 +63,13 @@
+             file=file,
+             color=self.show_color,
+         )
++
++    def to_dict(self) -> dict[str, str | int]:
++        return {
++            "type": self.__class__.__name__,
++            "message": self.format_message(),
++            "exit_code": self.exit_code,
++        }
+ 
+ 
+ class UsageError(ClickException):

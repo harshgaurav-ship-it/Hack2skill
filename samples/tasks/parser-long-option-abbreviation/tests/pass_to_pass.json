@@ -1,0 +1,4 @@
+[
+  "tests/test_parser.py",
+  "tests/test_options.py"
+]

@@ -1,0 +1,4 @@
+[
+  "tests/test_exception_structured_data_api.py",
+  "tests/test_exception_structured_data_edge_cases.py"
+]

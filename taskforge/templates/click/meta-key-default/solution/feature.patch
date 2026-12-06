@@ -1,0 +1,45 @@
+diff --git a/src/click/decorators.py b/src/click/decorators.py
+index 0c7b6c4..5b54754 100644
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -97,8 +97,14 @@ def make_pass_decorator(
+     return decorator
+ 
+ 
++_PASS_META_KEY_MISSING = object()
++
++
+ def pass_meta_key(
+-    key: str, *, doc_description: str | None = None
++    key: str,
++    *,
++    doc_description: str | None = None,
++    default: t.Any = _PASS_META_KEY_MISSING,
+ ) -> t.Callable[[t.Callable[te.Concatenate[T, P], R]], t.Callable[P, R]]:
+     """Create a decorator that passes a key from
+     :attr:`click.Context.meta` as the first argument to the decorated
+@@ -108,6 +114,8 @@ def pass_meta_key(
+     :param doc_description: Description of the object being passed,
+         inserted into the decorator's docstring. Defaults to "the 'key'
+         key from Context.meta".
++    :param default: Value passed when the key is absent. If omitted, a
++        missing key continues to raise :class:`KeyError`.
+ 
+     .. versionadded:: 8.0
+     """
+@@ -115,7 +123,14 @@ def pass_meta_key(
+     def decorator(f: t.Callable[te.Concatenate[T, P], R]) -> t.Callable[P, R]:
+         def new_func(*args: P.args, **kwargs: P.kwargs) -> R:
+             ctx = get_current_context()
+-            obj = ctx.meta[key]
++            try:
++                obj = ctx.meta[key]
++            except KeyError:
++                if default is _PASS_META_KEY_MISSING:
++                    raise
++
++                obj = default
++
+             return ctx.invoke(f, obj, *args, **kwargs)
+ 
+         return update_wrapper(new_func, f)

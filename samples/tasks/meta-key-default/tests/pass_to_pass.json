@@ -1,0 +1,4 @@
+[
+  "tests/test_context.py",
+  "tests/test_command_decorators.py"
+]

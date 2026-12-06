@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "taskforge"
+version = "0.1.0"
+description = "A reproducible coding-task factory for the InnoData AI Hackathon."
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+taskforge = "taskforge.server:main"
+
+[tool.setuptools]
+packages = ["taskforge"]
+
+[tool.setuptools.package-data]
+taskforge = ["static/*", "templates/click/*/solution/*.patch", "templates/click/*/tests/*.json", "templates/click/*/tests/*.py"]
+
