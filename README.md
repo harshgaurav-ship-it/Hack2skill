@@ -1,6 +1,6 @@
-# TaskForge
+# Innforge
 
-TaskForge is a local web dashboard and Python pipeline for the InnoData AI Hackathon's Track 1. It starts from the approved `pallets/click` repository, pins an immutable commit, checks the baseline, proposes five distinct feature tasks, screens them against latest upstream, writes Harbor task folders, and runs the required no-op and Oracle checks when Docker and Harbor are available.
+Innforge is a local web dashboard and Python pipeline for the InnoData AI Hackathon's Track 1. It starts from the approved `pallets/click` repository, pins an immutable commit, checks the baseline, proposes five distinct feature tasks, screens them against latest upstream, writes Harbor task folders, and runs the required no-op and Oracle checks when Docker and Harbor are available.
 
 The dashboard is a demo and run-control surface. The competition artifact is the generated pipeline and the five Harbor task packages.
 
@@ -18,17 +18,17 @@ Set `TASKFORGE_MODEL_NAME` in `.env` and, for a hosted model, set `TASKFORGE_MOD
 
 Start the dashboard with `.\.venv\Scripts\python.exe run.py` and open `http://127.0.0.1:8765`.
 
-The model key stays in the local `.env` file. TaskForge does not return it to the browser or pass it into generated task containers.
+The model key stays in the local `.env` file. Innforge does not return it to the browser or pass it into generated task containers.
 
 ### Run with the installed local model
 
-Start Ollama Desktop (or run `ollama serve`), download the model once with `ollama pull qwen2.5-coder:3b`, then create TaskForge's 12K-context profile from this folder with `ollama create taskforge-qwen2.5-coder:3b -f ollama/Modelfile`. Start TaskForge with `.\run-local-model.ps1` from PowerShell. This script selects Ollama for that TaskForge process only and leaves any Gemini key in `.env` unchanged. Ollama must be listening on `127.0.0.1:11434`.
+Start Ollama Desktop (or run `ollama serve`), download the model once with `ollama pull qwen2.5-coder:3b`, then create Innforge's 12K-context profile from this folder with `ollama create taskforge-qwen2.5-coder:3b -f ollama/Modelfile`. Start Innforge with `.\run-local-model.ps1` from PowerShell. This script selects Ollama for that Innforge process only and leaves any Gemini key in `.env` unchanged. Ollama must be listening on `127.0.0.1:11434`.
 
 The low-memory local path checks a reviewed catalog of five feature concepts from separate Click subsystems against both the pinned commit and latest upstream, then verifies that targets and workflows are distinct. It asks the local model to draft each reference patch and feature tests, then adds reviewed acceptance tests for the requested behavior. Every package must pass an isolated no-op and reference-patch pytest gate. A failed draft gets one feedback-driven correction pass; if it still fails, the pipeline uses a reviewed, source-pinned fallback for the supported Click 8.5.1 commit and runs the same gate. Other configured model endpoints use the model-driven planner and adversarial novelty reviewer.
 
 ## Validation runtime
 
-The pipeline uses Git, Docker Desktop, and Harbor 0.25.x. Before Harbor, TaskForge runs each selected regression suite on the base checkout, proves every feature test fails on a clean base checkout, applies the reference patch in a separate Git worktree, then requires all feature and regression tests to pass. It writes per-task evidence to `data/runs/<run-id>/local-validation/`. This host-side gate is a preflight; it does not replace Harbor. A run remains **Awaiting validation** until Harbor and Docker pass their official checks.
+The pipeline uses Git, Docker Desktop, and Harbor 0.25.x. Before Harbor, Innforge runs each selected regression suite on the base checkout, proves every feature test fails on a clean base checkout, applies the reference patch in a separate Git worktree, then requires all feature and regression tests to pass. It writes per-task evidence to `data/runs/<run-id>/local-validation/`. This host-side gate is a preflight; it does not replace Harbor. A run remains **Awaiting validation** until Harbor and Docker pass their official checks.
 
 In the app's task containers, an offline Git bundle checks out the exact recorded commit and the feature tests are included. Agent execution uses Harbor's no-network policy. The task tests compare the generated feature tests and selected baseline regression tests, writing the reward expected by Harbor.
 
@@ -39,7 +39,7 @@ In the app's task containers, an offline Git bundle checks out the exact recorde
 - Starting commit: `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`
 - Task language and test runner: Python and pytest
 
-TaskForge only accepts a full 40-character commit SHA and clones the approved Click repository. It checks out the selected commit detached and refuses a dirty or failing baseline.
+Innforge only accepts a full 40-character commit SHA and clones the approved Click repository. It checks out the selected commit detached and refuses a dirty or failing baseline.
 
 ## What each generated task contains
 

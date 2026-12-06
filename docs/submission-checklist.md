@@ -2,7 +2,7 @@
 
 - [ ] Configure and document the exact model provider and model identifier.
 - [ ] Install Docker Desktop and Harbor 0.25.x; confirm Docker is running.
-- [ ] Run TaskForge on the pinned Click commit and confirm the original baseline suite passes.
+- [ ] Run Innforge on the pinned Click commit and confirm the original baseline suite passes.
 - [ ] Generate five tasks with distinct behavior, instructions, and test coverage.
 - [ ] Confirm every generated task passes the local base-fails/reference-passes preflight and include its evidence JSON.
 - [ ] Check all five Harbor no-op rewards are 0.0 and Oracle rewards are 1.0.

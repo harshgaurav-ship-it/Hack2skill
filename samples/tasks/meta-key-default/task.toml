@@ -1,7 +1,7 @@
 schema_version = "1.0"
 
 [task]
-name = "taskforge/click__meta-key-default"
+name = "innforge/click__meta-key-default"
 description = "Pass a fallback for missing context metadata"
 keywords = ["python", "click", "feature-development", "optional context metadata injection"]
 

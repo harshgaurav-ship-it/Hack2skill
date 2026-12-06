@@ -1,7 +1,7 @@
 schema_version = "1.0"
 
 [task]
-name = "taskforge/click__formatting-line-limit"
+name = "innforge/click__formatting-line-limit"
 description = "Expose TextWrapper truncation controls in public wrap_text"
 keywords = ["python", "click", "feature-development", "bounded help text rendering"]
 

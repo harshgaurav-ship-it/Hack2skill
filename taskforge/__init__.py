@@ -1,4 +1,4 @@
-"""TaskForge coding-task factory."""
+"""Innforge coding-task factory."""
 
 __version__ = "0.1.0"
 

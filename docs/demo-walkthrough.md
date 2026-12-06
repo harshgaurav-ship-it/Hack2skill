@@ -1,8 +1,8 @@
-# Walkthrough Demo — TaskForge
+# Walkthrough Demo — Innforge
 
 Use this outline for the end-to-end recording. The local preflight can be shown without Harbor; show official rewards only after Harbor 0.25.x has run them.
 
-1. **State the problem.** “TaskForge creates realistic feature-development tasks from a clean Click commit, then verifies every package with Harbor.”
+1. **State the problem.** “Innforge creates realistic feature-development tasks from a clean Click commit, then verifies every package with Harbor.”
 2. **Show readiness.** Point to the pinned Click SHA and the model, Git, Docker, and Harbor indicators. If Harbor is unavailable, state that clearly.
 3. **Start one run.** Click Start generation and show the baseline test, upstream source audit (or model novelty review for a configured cloud provider), five-task plan, and package progress in the live log.
 4. **Show task variation.** Open the five result cards and explain how their behavior areas differ.

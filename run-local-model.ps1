@@ -8,7 +8,7 @@ $dockerHome = Join-Path $env:LOCALAPPDATA "Programs\DockerDesktop\resources\bin"
 $modelName = "taskforge-qwen2.5-coder:3b"
 
 if (-not (Test-Path -LiteralPath $python)) {
-    throw "TaskForge's virtual environment was not found at $python."
+    throw "Innforge's virtual environment was not found at $python."
 }
 if (-not (Test-Path -LiteralPath $ollama)) {
     throw "Ollama is not installed at $ollama."
@@ -20,7 +20,7 @@ try {
     throw "Ollama is not running. Start Ollama Desktop or run 'ollama serve', then run this script again."
 }
 if (-not ($tags.models | Where-Object { $_.name -eq $modelName })) {
-    throw "The TaskForge model profile is not installed. Run 'ollama create $modelName -f ollama/Modelfile' from this project folder."
+    throw "The Innforge model profile is not installed. Run 'ollama create $modelName -f ollama/Modelfile' from this project folder."
 }
 
 # These process-only settings select local Ollama and leave the user's .env file untouched.

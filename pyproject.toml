@@ -3,14 +3,15 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "taskforge"
+name = "innforge"
 version = "0.1.0"
 description = "A reproducible coding-task factory for the InnoData AI Hackathon."
 requires-python = ">=3.10"
 dependencies = []
 
 [project.scripts]
-taskforge = "taskforge.server:main"
+innforge = "taskforge.server:main"
+taskforge = "taskforge.server:main"  # compatibility alias
 
 [tool.setuptools]
 packages = ["taskforge"]

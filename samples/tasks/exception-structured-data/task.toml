@@ -1,7 +1,7 @@
 schema_version = "1.0"
 
 [task]
-name = "taskforge/click__exception-structured-data"
+name = "innforge/click__exception-structured-data"
 description = "Expose ClickException as structured data"
 keywords = ["python", "click", "feature-development", "machine readable cli errors"]
 

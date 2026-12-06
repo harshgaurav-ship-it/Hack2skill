@@ -15,7 +15,7 @@ Track: 1 — Coding Task Factory
 
 ## Host-side package checks
 
-The original Click baseline passed before planning. For every package, TaskForge ran the selected regression suite against the untouched base and again after applying the reference patch in an isolated Git worktree. Each feature test file was also required to fail as an ordinary pytest failure on the base and pass with the reference patch. The per-task JSON files contain command results, output tails, and durations.
+The original Click baseline passed before planning. For every package, Innforge ran the selected regression suite against the untouched base and again after applying the reference patch in an isolated Git worktree. Each feature test file was also required to fail as an ordinary pytest failure on the base and pass with the reference patch. The per-task JSON files contain command results, output tails, and durations.
 
 | Task | Feature files failing on base | Feature files passing with reference | Selected regression files passing both ways | Local gate |
 | --- | ---: | ---: | ---: | --- |

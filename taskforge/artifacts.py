@@ -263,7 +263,7 @@ CMD ["bash"]
             'schema_version = "1.0"',
             "",
             "[task]",
-            "name = " + _quote("taskforge/click__" + slug),
+            "name = " + _quote("innforge/click__" + slug),
             "description = " + _quote(title),
             "keywords = [" + ", ".join(_quote(value) for value in keywords) + "]",
             "",

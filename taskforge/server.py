@@ -20,10 +20,10 @@ STATIC = APP_ROOT / "taskforge" / "static"
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "TaskForge/0.1"
+    server_version = "Innforge/0.1"
 
     def log_message(self, format: str, *args: object) -> None:
-        print("[taskforge] " + (format % args))
+        print("[innforge] " + (format % args))
 
     def _json(self, status: int, payload: object) -> None:
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
@@ -98,7 +98,7 @@ class Handler(BaseHTTPRequestHandler):
         if not task_root.is_relative_to(run_dir.resolve()):
             self._json(400, {"error": "Run output path is invalid."})
             return
-        archive_path = run_dir / "taskforge-packages.zip"
+        archive_path = run_dir / "innforge-packages.zip"
         with zipfile.ZipFile(archive_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
             for path in sorted(task_root.rglob("*")):
                 if path.is_file():
@@ -134,7 +134,7 @@ class Handler(BaseHTTPRequestHandler):
         data = archive_path.read_bytes()
         self.send_response(200)
         self.send_header("Content-Type", "application/zip")
-        self.send_header("Content-Disposition", 'attachment; filename="taskforge-' + run_id[:8] + '.zip"')
+        self.send_header("Content-Disposition", 'attachment; filename="innforge-' + run_id[:8] + '.zip"')
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Cache-Control", "no-store")
         self.end_headers()
@@ -165,12 +165,12 @@ def main() -> None:
     settings = get_settings()
     server = ThreadingHTTPServer((settings.host, settings.port), Handler)
     server.daemon_threads = True
-    print("TaskForge is available at http://" + settings.host + ":" + str(settings.port))
+    print("Innforge is available at http://" + settings.host + ":" + str(settings.port))
     print("Model credentials are read from the local .env file and are never sent to the browser.")
     try:
         server.serve_forever(poll_interval=0.5)
     except KeyboardInterrupt:
-        print("\nStopping TaskForge.")
+        print("\nStopping Innforge.")
     finally:
         server.server_close()
 

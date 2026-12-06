@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111d33">
-  <title>TaskForge — Coding Task Factory</title>
+  <title>Innforge — Coding Task Factory</title>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar">
-      <a class="brand" href="/" aria-label="TaskForge home">
+      <a class="brand" href="/" aria-label="Innforge home">
         <span class="brand-mark"><span></span><span></span><span></span></span>
-        <span class="brand-name">taskforge<span class="brand-dot">.</span></span>
+        <span class="brand-name">innforge<span class="brand-dot">.</span></span>
       </a>
       <div class="workspace-label">HACKATHON WORKSPACE</div>
       <button class="workspace-switcher" type="button">
@@ -117,13 +117,13 @@
         </section>
       </section>
 
-      <footer class="page-footer"><span>TaskForge <b>·</b> InnoData AI Hackathon</span><span>LOCAL RUNS <i class="online-dot"></i></span></footer>
+      <footer class="page-footer"><span>Innforge <b>·</b> InnoData AI Hackathon</span><span>LOCAL RUNS <i class="online-dot"></i></span></footer>
     </main>
   </div>
 
   <dialog id="setupDialog" class="setup-dialog">
     <div class="dialog-head"><div><div class="panel-kicker">LOCAL SETUP</div><h2>Ready the factory</h2></div><button class="close-dialog" id="closeDialog" type="button" aria-label="Close">×</button></div>
-    <p class="dialog-intro">TaskForge keeps model credentials on this machine. Add the endpoint and model name to the project .env file, plus an API key when your provider requires one. Then restart the app.</p>
+    <p class="dialog-intro">Innforge keeps model credentials on this machine. Add the endpoint and model name to the project .env file, plus an API key when your provider requires one. Then restart the app.</p>
     <div class="setup-checks" id="setupChecks"></div>
     <div class="env-snippet"><span>LOCAL OLLAMA</span><code>TASKFORGE_MODEL_API_BASE=http://127.0.0.1:11434/v1<br>TASKFORGE_MODEL_API_KEY=<br>TASKFORGE_MODEL_NAME=taskforge-qwen2.5-coder:3b</code></div>
     <div class="dialog-note"><strong>Validation runtime</strong><span>Install Docker Desktop and Harbor 0.25.x. Until then, generated packages can be saved, but they will be marked as awaiting validation.</span></div>

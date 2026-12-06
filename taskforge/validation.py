@@ -86,7 +86,7 @@ def validate_task_package(
     patched_regression_seconds = 0.0
     validation_started = time.perf_counter()
 
-    with tempfile.TemporaryDirectory(prefix="taskforge-check-", dir=run_dir) as temp_name:
+    with tempfile.TemporaryDirectory(prefix="innforge-check-", dir=run_dir) as temp_name:
         worktree = Path(temp_name) / "repo"
         added = subprocess.run(
             ["git", "worktree", "add", "--detach", str(worktree), base_commit],
