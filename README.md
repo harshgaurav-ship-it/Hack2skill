@@ -71,3 +71,7 @@ The five ready-to-inspect Harbor-format examples are in `samples/tasks/`:
 - `meta-key-default`
 
 The host pytest and offline Docker preflight results are summarized in [`docs/validation-evidence.md`](docs/validation-evidence.md). Official Harbor CLI rewards are still pending; the local and Docker results are explicitly labeled as preflight evidence.
+
+## Public sample explorer
+
+A static sample explorer is published at https://harshgaurav-ship-it.github.io/Hack2skill/. It lets visitors inspect the five example tasks and download their packages. This public page does not run the generator or execute visitor code; run the full pipeline locally with the setup instructions above.
