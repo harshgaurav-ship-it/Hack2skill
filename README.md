@@ -75,3 +75,7 @@ The host pytest and offline Docker preflight results are summarized in [`docs/va
 ## Public sample explorer
 
 A static sample explorer is published at https://harshgaurav-ship-it.github.io/Hack2skill/. It lets visitors inspect the five example tasks and download their packages. This public page does not run the generator or execute visitor code; run the full pipeline locally with the setup instructions above.
+
+## Vercel deployment
+
+The root `vercel.json` publishes the static sample explorer from `site/` and adds browser security headers. Import this repository into Vercel with the repository root as the project root. This deploys the public sample explorer only, not the Python generator or its Docker/Harbor worker. The generator still runs locally using the setup instructions above. A public generator deployment needs a separate authenticated job service, per-user model credentials, rate limits, and isolated execution.
