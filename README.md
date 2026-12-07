@@ -51,7 +51,7 @@ Innforge only accepts a full 40-character commit SHA and clones the approved Cli
 - `environment/Dockerfile` and `environment/repository.bundle` — offline Git bundle pinned to the recorded base commit
 - `task.toml` — task metadata, repository URL, base commit, upstream commit, and runtime settings
 
-For each task, the local gate records expected no-op reward `0.0` and reference reward `1.0` only after the corresponding tests pass. Harbor rewards remain pending until Harbor runs. A failed local gate blocks that package and triggers the configured recovery path.
+For each task, the local gate records expected no-op reward `0.0` and reference reward `1.0` only after the corresponding tests pass. The five committed sample packages were also evaluated with Harbor CLI 0.25.0; the results are summarized in [`docs/validation-evidence.md`](docs/validation-evidence.md). A failed local gate blocks that package and triggers the configured recovery path.
 
 ## Run data
 
@@ -70,7 +70,7 @@ The five ready-to-inspect Harbor-format examples are in `samples/tasks/`:
 - `open-file-create-parents`
 - `meta-key-default`
 
-The host pytest and offline Docker preflight results are summarized in [`docs/validation-evidence.md`](docs/validation-evidence.md). Official Harbor CLI rewards are still pending; the local and Docker results are explicitly labeled as preflight evidence.
+The host pytest, offline Docker preflight, and Harbor CLI results are summarized in [`docs/validation-evidence.md`](docs/validation-evidence.md). The local pytest and Docker preflight results remain distinct from the Harbor CLI evaluation.
 
 ## Public sample explorer
 

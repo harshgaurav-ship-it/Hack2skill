@@ -25,12 +25,22 @@ The original Click baseline passed before planning. For every package, Innforge 
 | `open-file-create-parents` | 2 | 2 | 2 | passed |
 | `meta-key-default` | 2 | 2 | 2 | passed |
 
-The `0.0` no-op and `1.0` reference values in local evidence are **expected local preflight values**, not official Harbor rewards.
+The values in this section are host-side preflight results. They are separate from the Harbor CLI evaluation below.
 
 ## Container check
 
 Docker preflight status: **passed**. All five images ran with networking disabled; each no-op verifier returned `0.000` and each reference patch returned `1.000`. This is separate from Harbor. The preflight caught and documented two Windows-to-Linux packaging defects: the verifier newline escape and patch line endings. The template and emitted files were corrected, and the complete Docker preflight then passed.
 
-## Official Harbor status
+## Harbor CLI evaluation
 
-The run status is **awaiting-validation**. Docker Desktop is available on this host, but the Harbor 0.25.x CLI could not be invoked under Windows Application Control. No official Harbor rewards are recorded; they remain pending. This host-side pytest preflight does not replace Harbor.
+On 2026-12-07, Harbor CLI 0.25.0 ran against the five committed sample packages using the local Docker Desktop engine. Each task had one `nop` trial and one `oracle` trial. All 10 trials completed with zero errors; every no-op reward was `0.0` and every Oracle reward was `1.0`.
+
+| Task | No-op trials | No-op reward | Oracle trials | Oracle reward | Errors |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `formatting-line-limit` | 1 | 0.0 | 1 | 1.0 | 0 |
+| `exception-structured-data` | 1 | 0.0 | 1 | 1.0 | 0 |
+| `parser-long-option-abbreviation` | 1 | 0.0 | 1 | 1.0 | 0 |
+| `open-file-create-parents` | 1 | 0.0 | 1 | 1.0 | 0 |
+| `meta-key-default` | 1 | 0.0 | 1 | 1.0 | 0 |
+
+The compact, sanitized job summaries and Harbor job IDs are in [`harbor-validation-results.json`](harbor-validation-results.json). Full Harbor output remains in the local `harbor-results/` folder, which is ignored by Git because raw result files include machine-specific paths. These are Harbor 0.25.0 CLI results on local Docker Desktop; they do not imply organizer acceptance. The original Innforge run record is separate from these manually launched Harbor jobs.

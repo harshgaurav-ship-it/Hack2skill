@@ -16,7 +16,7 @@ For each accepted plan, Innforge renders the agent-facing instruction and select
 
 Every task includes the five required components: `instruction.md`, `solution/`, `tests/`, `environment/`, and `task.toml`. The environment carries a Git bundle so Docker can check out the exact recorded base commit without cloning source at task runtime. The task image installs Git and pytest, and Harbor runs the agent with a no-network policy.
 
-The verifier first runs selected existing regression tests. If any regressions fail, reward is 0.0. Otherwise it runs each new feature test file and computes the passing share. The no-op run should score 0.0; the reference patch should score 1.0. Innforge records its host-side preflight results separately from Harbor. The run stays pending until Harbor confirms the official rewards.
+The verifier first runs selected existing regression tests. If any regressions fail, reward is 0.0. Otherwise it runs each new feature test file and computes the passing share. The no-op run should score 0.0; the reference patch should score 1.0. Innforge records its host-side preflight results separately from Harbor. The five committed sample packages were subsequently evaluated with Harbor CLI 0.25.0: one no-op and one Oracle trial per task, all with the expected rewards and no trial errors. The results are summarized in `docs/validation-evidence.md`.
 
 ## Reused components and model choice
 

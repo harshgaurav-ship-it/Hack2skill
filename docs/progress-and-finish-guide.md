@@ -29,7 +29,8 @@ The required package shape is `instruction.md`, `solution/`, `tests/`, `environm
 - **Innforge application:** a local Python web dashboard and pipeline that checks out a pinned Click commit, checks the baseline, plans or selects task concepts, writes task packages, and stores run state and evidence. The dashboard is for local run control; it is not a hosted multi-user service.
 - **Five sample packages:** all five listed packages are present under [`samples/tasks/`](../samples/tasks/). Each includes the Harbor-style instruction, reference implementation, tests, Docker environment, and task metadata.
 - **Local validation evidence:** the recorded run passed the host-side base-fails/reference-passes gate for all five tasks. The evidence also records selected regression tests passing with and without each reference patch.
-- **Offline Docker preflight:** all five packages passed the recorded offline container preflight. For this preflight, no-op scored 0.000 and the reference patch scored 1.000. These are explicitly local preflight values, not official Harbor rewards.
+- **Offline Docker preflight:** all five packages passed the recorded offline container preflight. These preflight results are recorded separately from Harbor.
+- **Harbor CLI evaluation:** Harbor 0.25.0 ran one no-op and one Oracle trial for every sample package on local Docker Desktop. All ten trials completed with zero errors; each no-op scored 0.0 and each Oracle scored 1.0. See [`validation-evidence.md`](validation-evidence.md) and the sanitized [`Harbor result summary`](harbor-validation-results.json).
 - **Documentation:** the README, technical explanation, demo outline, submission checklist, and validation evidence are present under [`docs/`](.).
 - **Public sample explorer:** [the current GitHub Pages site](https://harshgaurav-ship-it.github.io/Hack2skill/) lets visitors inspect and download the five sample packages. It does not run task generation or execute uploaded code.
 - **Vercel preparation:** [`vercel.json`](../vercel.json) is configured to publish the static `site/` explorer. Connecting the repository to a Vercel account is still a user account step. That deployment would still be the static explorer, not the Python generator.
@@ -43,7 +44,7 @@ The required package shape is `instruction.md`, `solution/`, `tests/`, `environm
 | Five package folders | Present | All five have the expected package components and sample outputs. |
 | Local feature and regression gate | Passed for five samples | The evidence document reports 2/2 feature files failing on base and passing with the reference patch for each task, plus selected regression files passing both ways. |
 | Docker preflight | Passed for five samples | This is useful container evidence, but does not stand in for Harbor. |
-| Official Harbor 0.25.x evaluation | **Pending** | The documented run is `awaiting-validation`. Harbor could not be invoked on the Windows machine because Windows Application Control blocked it. No official Harbor reward is recorded. Do not report the local preflight as an official Harbor result. |
+| Harbor 0.25.0 CLI evaluation | **Passed for all five samples** | Ten local Docker trials completed with zero errors: each no-op scored 0.0 and each Oracle scored 1.0. The sanitized result summary is in the repo; raw outputs remain locally under `harbor-results/`. This confirms the Harbor CLI checks, not acceptance by the hackathon organizers. |
 | Model-generated task content | **Needs improvement/evidence** | The five recorded sample packages used reviewed fallback templates after the Qwen2.5-Coder 3B drafts and one correction attempt did not pass the package gate. The pipeline has a fallback path, but this run does not prove that the model independently generated five accepted tasks. The Gemini key previously configured is not evidence that Gemini generated these samples. |
 | Task novelty | **Needs a final human review** | The five tasks target different areas, but review each instruction, patch, tests, and current upstream behavior before claiming novelty. Keep the pinned and upstream commit evidence with the final submission. |
 | Demo video | **Not recorded** | `docs/demo-walkthrough.md` is a script/outline, not a video link or recording. |
@@ -54,16 +55,9 @@ The required package shape is `instruction.md`, `solution/`, `tests/`, `environm
 
 ## What must happen before calling the Track 1 submission complete
 
-### 1. Run the official Harbor checks
+### 1. Harbor CLI checks — completed
 
-Use a machine where Docker and the required Harbor 0.25.x CLI can run under the machine's normal security policy. The current Windows Application Control block must not be bypassed; use an approved supported environment instead. Run both actions for **each of the five** package folders, saving the command output and Harbor result files:
-
-```text
-harbor run -p <task-folder> -a nop -k 1 -o <output-dir> --no-delete -y
-harbor run -p <task-folder> -a oracle -k 1 -o <output-dir> --no-delete -y
-```
-
-Expected: no-op reward `0.0`; Oracle reward `1.0`; no existing regression failures. If any task differs, stop and investigate the task, environment, tests, or Harbor setup before presenting the scores. Add the official output and exact Harbor version to the validation evidence. Keep it clearly separate from the existing local pytest and Docker preflight results.
+All five sample packages completed one Harbor 0.25.0 `nop` trial and one `oracle` trial on local Docker Desktop on 2026-12-07. Every `nop` reward was `0.0`, every Oracle reward was `1.0`, and there were no trial errors. The sanitized job summary is in [`harbor-validation-results.json`](harbor-validation-results.json); the full local job files are under `harbor-results/` and are intentionally not committed because they contain machine-specific paths. These results are CLI evidence, not confirmation from the event organizers.
 
 ### 2. Make the model-generation claim match the evidence
 
@@ -75,7 +69,7 @@ For each task, verify that it requests a distinct user-visible behavior, the fea
 
 ### 4. Record and upload a real walkthrough
 
-Use [`demo-walkthrough.md`](demo-walkthrough.md) to record the actual application and one complete run. Show the chosen commit, model/provider, five distinct task outputs, contents of one package, local evidence, and official Harbor evidence if available. If Harbor is still pending, say so in the recording. Upload the video somewhere the judges can open without requesting access, then use that real share link in the form.
+Use [`demo-walkthrough.md`](demo-walkthrough.md) to record the actual application and one complete run. Show the chosen commit, model/provider, five distinct task outputs, contents of one package, local evidence, and the completed Harbor CLI summary. If you demonstrate a new run whose Harbor validation has not been performed, state that clearly. Upload the video somewhere the judges can open without requesting access, then use that real share link in the form.
 
 ### 5. Create the solution deck PDF
 
@@ -95,18 +89,17 @@ The deadline previously discussed was December 6, and this status review is date
 
 The repo changes and this progress report can be handled here. The steps that need your machine, account, or real-world confirmation are:
 
-1. Provide access to a supported environment where Harbor 0.25.x can run, then run the ten official evaluations and share/save their output.
-2. Sign in and import the repo into Vercel if you want a Vercel URL for the static showcase.
-3. Record the real walkthrough and upload it with public/unlisted viewing access.
-4. Approve the final deck content and upload the exported PDF to the submission form.
-5. Confirm with the organizers whether late submission/update is permitted.
-6. If the goal is a public, fully usable generator, decide who pays for the model and backend hosting and which provider/account will own those services. Then the backend must be implemented and deployed; it is not part of the current public site.
+1. Sign in and import the repo into Vercel if you want a Vercel URL for the static showcase.
+2. Record the real walkthrough and upload it with public/unlisted viewing access.
+3. Approve the final deck content and upload the exported PDF to the submission form.
+4. Confirm with the organizers whether late submission/update is permitted.
+5. If the goal is a public, fully usable generator, decide who pays for the model and backend hosting and which provider/account will own those services. Then the backend must be implemented and deployed; it is not part of the current public site.
 
-When you have the Harbor logs, video URL, deck, and any Vercel deployment URL, bring them back here. The evidence and links can then be added to the repository without exposing secrets.
+The Harbor summary is recorded in the repository; the full raw runs remain in the local `harbor-results/` folder if the submission form asks for them. When you have the video URL, deck, and any Vercel deployment URL, bring them back here so the public documentation can be updated without exposing secrets.
 
 ## Completion checklist
 
-- [ ] Five tasks have passed Harbor no-op and Oracle runs with expected rewards; official evidence is saved.
+- [x] Five tasks have passed Harbor no-op and Oracle runs with expected rewards; sanitized Harbor job evidence is recorded.
 - [ ] Five tasks have a documented novelty and quality review against the pinned base and latest upstream.
 - [ ] Final model/provider and any fallback use are accurately disclosed.
 - [ ] Repository setup and reproduction instructions are current.

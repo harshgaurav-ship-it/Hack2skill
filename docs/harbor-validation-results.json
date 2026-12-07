@@ -1,0 +1,39 @@
+{
+  "run_date": "2026-12-07",
+  "harbor_version": "0.25.0",
+  "environment": "Docker Desktop local engine",
+  "trials_per_task_agent": 1,
+  "summary": {
+    "tasks": 5,
+    "trials": 10,
+    "errors": 0
+  },
+  "results": [
+    {
+      "task": "formatting-line-limit",
+      "nop": { "job_id": "19bd5ba7-5533-46de-a34f-8b4eb8f911fd", "trials": 1, "errors": 0, "mean_reward": 0.0 },
+      "oracle": { "job_id": "72c4cb83-29c5-4aa9-b32d-30a07cd9439f", "trials": 1, "errors": 0, "mean_reward": 1.0 }
+    },
+    {
+      "task": "exception-structured-data",
+      "nop": { "job_id": "03217b8e-65ba-4240-b7bd-d1f172c0d3e6", "trials": 1, "errors": 0, "mean_reward": 0.0 },
+      "oracle": { "job_id": "41ec5a76-ab6a-43f2-b03b-8fc01a67095d", "trials": 1, "errors": 0, "mean_reward": 1.0 }
+    },
+    {
+      "task": "parser-long-option-abbreviation",
+      "nop": { "job_id": "b001df3f-81cb-43e7-a060-cadef9bbb76e", "trials": 1, "errors": 0, "mean_reward": 0.0 },
+      "oracle": { "job_id": "cc5f8ee2-5b3a-4a17-a4fc-89833a9a08d0", "trials": 1, "errors": 0, "mean_reward": 1.0 }
+    },
+    {
+      "task": "open-file-create-parents",
+      "nop": { "job_id": "b25f3979-3d2b-46de-983f-9df7e3c896c6", "trials": 1, "errors": 0, "mean_reward": 0.0 },
+      "oracle": { "job_id": "f005f1c2-3597-4fd0-ba1e-a315c04a8928", "trials": 1, "errors": 0, "mean_reward": 1.0 }
+    },
+    {
+      "task": "meta-key-default",
+      "nop": { "job_id": "36a15b00-b77e-495b-b931-9fe86a310658", "trials": 1, "errors": 0, "mean_reward": 0.0 },
+      "oracle": { "job_id": "d359db21-8405-4969-95af-4ece477197b6", "trials": 1, "errors": 0, "mean_reward": 1.0 }
+    }
+  ],
+  "notes": "Harbor CLI results from local Docker Desktop runs. These results do not constitute event-organizer acceptance. Full raw outputs remain in the local, git-ignored harbor-results/ directory."
+}
